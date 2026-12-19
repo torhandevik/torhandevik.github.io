@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julklappsspelet</title>
+<meta name="claude:search" content="Regler för ett julklappsspel med tärningar i två rundor, först med inslagna paket och sedan med öppna presenter. En festlig julsida med snöig vinterbild som bakgrund, guldfärgad skrivstilsrubrik och regelkort som får plats på en skärm utan scrollning, på både dator och mobil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#f3d58a;--red:#c8202f;--ink:#fffaf0;--soft:#f1e6d2;--glass:rgba(22,14,28,.55)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+html{font-size:16px}
+body{color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.4;background:#1b1020 url(bg.jpg) center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(20,10,25,.25),rgba(20,10,25,.6))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;height:100vh;height:100dvh;display:grid;place-items:center;padding:max(1rem,env(safe-area-inset-top)) 1rem max(1rem,env(safe-area-inset-bottom))}
+.card{width:min(100%,68rem);background:var(--glass);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid rgba(243,213,138,.45);border-radius:1.4rem;padding:1.4rem 1.6rem 1.3rem;box-shadow:0 1rem 3rem rgba(0,0,0,.45)}
+header{text-align:center}
+h1{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:3.6rem;line-height:1.05;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.sub{margin:.1rem 0 0;color:var(--soft);font-size:.95rem;opacity:.9}
+.holly{display:block;width:4rem;height:1.2rem;margin:.35rem auto 0}
+</style>
+<div class="stage" id="stage">
+<main class="card" id="card">
+<header>
+<h1>Julklappsspelet</h1>
+<p class="sub">En Händeviks jul i Växjö</p>
+<svg class="holly" viewBox="0 0 80 24" aria-hidden="true"><path d="M2 12h26M52 12h26" stroke="#f3d58a" stroke-width="1.2"/><path d="M40 12c-6-8-14-8-16-4 4 0 6 3 4 6 6-2 10 0 12-2z" fill="#2f7d3a"/><path d="M40 12c6-8 14-8 16-4-4 0-6 3-4 6-6-2-10 0-12-2z" fill="#2f7d3a"/><circle cx="37" cy="13" r="3" fill="#c8202f"/><circle cx="43" cy="13" r="3" fill="#c8202f"/><circle cx="40" cy="9" r="3" fill="#d8303e"/></svg>
+</header>
+
+<style>
+.needs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;margin:.8rem 0 1rem}
+.needs b{color:var(--gold);font-weight:800;margin-right:.2rem}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.3rem .85rem;font-size:.95rem;white-space:nowrap}
+</style>
+<section class="needs" aria-label="Det här behövs">
+<b>Det här behövs:</b>
+<span class="chip">Minst 1 paket per deltagare</span>
+<span class="chip">Alla paket i en hög mitt på bordet</span>
+<span class="chip">2 tärningar</span>
+<span class="chip">En timer</span>
+</section>
+
+<style>
+.rounds{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:1rem}
+.round{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:1rem;padding:1rem 1.15rem}
+.round h2{margin:0 0 .6rem;font-size:1.35rem;font-weight:800;color:var(--gold);display:flex;align-items:baseline;gap:.5rem}
+.round h2 span{font-family:"Great Vibes",cursive;font-weight:400;font-size:2rem;color:var(--ink)}
+.roll{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:1.05rem}
+.roll strong{color:var(--gold)}
+.dice{display:flex;gap:.3rem;flex:none}
+.die{width:1.9rem;height:1.9rem;background:#fff;border-radius:.4rem;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:.25rem;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.die i{width:.38rem;height:.38rem;border-radius:50%;background:var(--red);place-self:center}
+.d1 i{grid-area:2/2}
+.d3 i:nth-child(1){grid-area:1/1}.d3 i:nth-child(2){grid-area:2/2}.d3 i:nth-child(3){grid-area:3/3}
+.round ul{margin:0;padding:0;list-style:none}
+.opts li{position:relative;padding-left:1.4rem;margin:.22rem 0;font-size:1rem}
+.opts li::before{content:"";position:absolute;left:.3rem;top:.55em;width:.5rem;height:.5rem;background:var(--red);transform:rotate(45deg);border-radius:1px}
+.steps{margin-top:.7rem!important;border-top:1px dashed rgba(243,213,138,.35);padding-top:.6rem!important}
+.steps li{margin:.3rem 0;font-size:1rem}
+.steps li b{color:var(--gold)}
+.steps .sm{display:block;font-size:.92rem;color:var(--soft);padding-left:1rem}
+.final{margin:1rem 0 0;text-align:center;font-size:1.2rem;font-weight:800}
+.final em{font-style:normal;color:var(--gold)}
+</style>
+<div class="rounds" id="rounds">
+<section class="round">
+<h2><span>Runda 1</span> Inslagna paket</h2>
+<p class="roll"><span class="dice"><span class="die d1"><i></i></span><span class="die d3"><i></i><i></i><i></i></span></span><span>Slår du <strong>1</strong> eller <strong>3</strong> får du <strong>ta</strong> eller <strong>byta</strong>:</span></p>
+<ul class="opts">
+<li>Ta ett paket från högen</li>
+<li>Ta ett paket från någon som har fler än ett</li>
+<li>Byt ett av dina paket med någon annan</li>
+</ul>
+<ul class="steps">
+<li>Spela tills högen är tom.</li>
+<li><b>Utjämning</b><span class="sm">Den som står utan paket tar ett från den som har flest. Upprepa tills alla har minst ett.</span></li>
+<li><b>Alla öppnar sina paket!</b></li>
+</ul>
+</section>
+<section class="round">
+<h2><span>Runda 2</span> Öppna presenter</h2>
+<p class="roll"><span class="dice"><span class="die d1"><i></i></span><span class="die d3"><i></i><i></i><i></i></span></span><span>Slår du <strong>1</strong> eller <strong>3</strong> får du <strong>ta</strong> eller <strong>byta</strong>:</span></p>
+<ul class="opts">
+<li>Ta ett paket från någon som har fler än ett</li>
+<li>Byt ett av dina paket med någon annan</li>
+</ul>
+<ul class="steps">
+<li><b>När timern ringer är spelet slut, och det du har är ditt!</b></li>
+</ul>
+</section>
+</div>
+<p class="final">Ingen bror i spel!</p>
+</main>
+</div>
+
+<script>
+{
+  const root = document.documentElement, card = document.getElementById('card'), rounds = document.getElementById('rounds');
+  const fits = () => card.offsetHeight <= innerHeight - 24 && card.scrollWidth <= card.clientWidth + 1;
+  const best = cols => {
+    rounds.style.setProperty('--cols', cols);
+    let lo = 7, hi = 19;
+    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; root.style.fontSize = m + 'px'; fits() ? lo = m : hi = m; }
+    return lo;
+  };
+  const fit = () => {
+    const one = best(1), two = best(2);
+    const cols = one >= two ? 1 : 2, size = Math.max(one, two);
+    rounds.style.setProperty('--cols', cols);
+    root.style.fontSize = size + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts && document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
